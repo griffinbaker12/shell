@@ -1,6 +1,8 @@
 # todo
 
 # learned
+- shell -> program that reads input, interprets it, and launches other programs
+  - traditional unic mechanism for launching programs is fork + exec
 
 # questions
 - what does brew actually install? 
