@@ -69,7 +69,7 @@ int main(int argc, char *argv[]) {
       if (is_builtin(val) == 0) {
          printf("%s is a shell builtin\n", val);
       } else {
-        printf("%s: not a command\n", val);
+        printf("%s: not found\n", val);
       }
     } else {
       printf("%s: command not found\n", cmd);
