@@ -12,7 +12,7 @@ void print_prompt() {
 
 int is_exit(char *cmd) { return strcmp(EXIT, cmd); }
 char *is_echo(char *cmd) {
-  int cmd_check_len = 24;
+  int cmd_check_len = 48;
   char cmd_to_check[cmd_check_len];
     
   int i = 0;
