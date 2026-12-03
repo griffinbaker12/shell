@@ -12,10 +12,11 @@ void print_prompt() {
 
 int is_exit(char *cmd) { return strcmp(EXIT, cmd); }
 char *is_echo(char *cmd) {
-  int cmd_check_len = 48;
+  // TODO: should be dynamic
+  size_t cmd_check_len = 48;
   char cmd_to_check[cmd_check_len];
     
-  int i = 0;
+  size_t i = 0;
   while (cmd[i] != ' ' && cmd[i] != '\0') { 
     assert(i < cmd_check_len - 1);
     cmd_to_check[i] = cmd[i];
@@ -28,13 +29,12 @@ char *is_echo(char *cmd) {
 };
 
 int main(int argc, char *argv[]) {
-  // Flush after every printf
+  // flush after every printf
   setbuf(stdout, NULL);
 
   print_prompt();  
 
-  char *cmd;
-  char *val;
+  char *cmd, *val;
   size_t buff_len;
   while (getline(&cmd, &buff_len, stdin) != -1) {
     cmd[strlen(cmd)-1] = '\0';
