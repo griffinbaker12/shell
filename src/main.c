@@ -10,7 +10,7 @@ int main(int argc, char *argv[]) {
 
   char *cmd;
   scanf("%s", cmd);
-  printf("%s: cmd not found\n", cmd);
+  printf("%s: command not found\n", cmd);
   
   return 0;
 }
