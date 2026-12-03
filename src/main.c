@@ -12,6 +12,8 @@ void print_prompt() {
 }
 
 char *parse_cmd(char *cmd, char *cmd_to_check) {
+  // TODO: this can just be the len check, doesn't need allocation
+  
   // TODO: should be dynamic
   size_t cmd_buff_len = 48;
   char cmd_buff[cmd_buff_len];
@@ -37,7 +39,7 @@ char *is_echo(char *cmd) {
   // e.g., can handle in here if we're at EOL to print newline
   return boundary_loc;
 };
-size_t is_builtin(char *cmd) {
+int is_builtin(const char *cmd) {
   if (!cmd) return -1;
   static const char *const builtins[] = {"cd", "echo", "exit", "pwd", "type"};
   static const size_t builtin_ct = sizeof(builtins) / sizeof(builtins[0]);
@@ -51,6 +53,13 @@ size_t is_builtin(char *cmd) {
 char *get_type(char *cmd) {
   return "not implemented, wanted to just use val from outer scope";
 }
+void handle_type(char *v) {
+  if (is_builtin(v) == 0) {
+      printf("%s is a shell builtin\n", v);
+  } else {
+    printf("%s: not found\n", v);
+  }
+}
 
 int main(int argc, char *argv[]) {
   // flush after every printf
@@ -58,19 +67,15 @@ int main(int argc, char *argv[]) {
 
   print_prompt();  
 
-  char *cmd, *val;
-  size_t buff_len;
+  char *cmd = NULL, *val = NULL;
+  size_t buff_len = 0;
   while (getline(&cmd, &buff_len, stdin) != -1) {
     cmd[strlen(cmd)-1] = '\0';
     if (is_exit(cmd) == 0) { exit(0); }
     if ((val=is_echo(cmd)) != NULL) {
       printf("%s\n", val);
     } else if ((val = parse_cmd(cmd, TYPE)) != NULL) {
-      if (is_builtin(val) == 0) {
-         printf("%s is a shell builtin\n", val);
-      } else {
-        printf("%s: not found\n", val);
-      }
+      handle_type(val);
     } else {
       printf("%s: command not found\n", cmd);
     }
