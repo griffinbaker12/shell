@@ -8,5 +8,9 @@ int main(int argc, char *argv[]) {
   // TODO: Uncomment the code below to pass the first stage
   printf("$ ");
 
+  char *cmd;
+  scanf("%s", cmd);
+  printf("%s: cmd not found\n", cmd);
+  
   return 0;
 }
