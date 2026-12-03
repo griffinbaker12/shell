@@ -16,13 +16,14 @@ char *is_echo(char *cmd) {
   char cmd_to_check[cmd_check_len];
     
   int i = 0;
-  char c;
-  while ((c=cmd[i]) != ' ') { 
-    assert(cmd_check_len >= i);
-    cmd_to_check[i++] = c;
+  while (cmd[i] != ' ' && cmd[i] != '\0') { 
+    assert(i < cmd_check_len - 1);
+    cmd_to_check[i] = cmd[i];
+    i++;
   }
-  i++;
-  if (strcmp(cmd_to_check, ECHO) == 0) { return cmd + i; } 
+  cmd_to_check[i] = '\0';
+
+  if (strcmp(cmd_to_check, ECHO) == 0) { return (cmd[i] == ' ' ? (cmd + i + 1) : cmd + i); } 
   return "";
 };
 
