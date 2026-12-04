@@ -64,7 +64,6 @@ void search_path(char *cmd) {
   char cp[500];
   DIR *dir;
   struct dirent *ent;
-  char found = 0;
   while (path_vals[i] != '\0') {
     size_t cpp = 0;
     while (path_vals[i] != ':' && path_vals[i] != '\0') {
@@ -87,19 +86,16 @@ void search_path(char *cmd) {
               strcat(cp, "/");
               strcat(cp, ent->d_name);
               printf("%s is %s\n", cmd, cp);
-              found = 1;
-              break;
+              return;
             }
          }
-         /* printf("\n"); */
       }
     }
-    if (found) break;
     if (path_vals[i] == ':') {
       i++;
     }
-    printf("%s: not found\n", cmd);
   }
+  printf("%s: not found\n", cmd);
   closedir(dir);
 }
 void handle_type(char *v) {
