@@ -87,7 +87,7 @@ void search_path(char *cmd) {
         strcat(buff, ent->d_name);
         if (access(buff, X_OK) == 0) {
           if (strcmp(ent->d_name, cmd) == 0) {
-            printf("%s is %s\n", cmd, cp);
+            printf("%s is %s\n", cmd, buff);
             return;
           }
         }
