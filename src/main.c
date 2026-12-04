@@ -80,8 +80,8 @@ void search_path(char *cmd) {
       // DIR is a pointer to the directory stream
       // readdir return pointer to dirent structure at next pos
       while ((ent = readdir(dir)) != NULL) {
-          strcat(cp, "/");
-          strcat(cp, ent->d_name);
+         strcat(cp, "/");
+         strcat(cp, ent->d_name);
          if (access(cp, X_OK)) {
             if (strcmp(ent->d_name, cmd) == 0) {
               printf("%s is %s\n", cmd, cp);
