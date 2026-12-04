@@ -1,7 +1,9 @@
 #include <assert.h>
+#include <dirent.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #define ECHO "echo"
 #define EXIT "exit"
@@ -51,13 +53,60 @@ int is_builtin(const char *cmd) {
   return -1;
 };
 char *get_type(char *cmd) {
-  return "not implemented, wanted to just use val from outer scope";
+  return "not implemented, wanted to just using val from outer scope";
+}
+/* /opt/homebrew/opt/go/bin:/Users/griffinbaker/go/bin:/opt/homebrew/opt/go/bin:/Users/griffinbaker/go/bin:/Users/griffinbaker/.local/bin:/Users/griffinbaker/.pyenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/usr/local/go/bin:/Users/griffinbaker/.opencode/bin:/Users/griffinbaker/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/griffinbaker/.cargo/bin:/Applications/kitty.app/Contents/MacOS:/Users/griffinbaker/.local/share/nvim/mason/bin */
+void search_path(char *cmd) {
+  char *path_vals = getenv("PATH");
+  if (path_vals == NULL) return;
+  size_t i = 0;
+  // TODO: should be dynamic
+  char cp[500];
+  DIR *dir;
+  struct dirent *ent;
+  char found = 0;
+  while (path_vals[i] != '\0') {
+    size_t cpp = 0;
+    while (path_vals[i] != ':' && path_vals[i] != '\0') {
+      cp[cpp] = path_vals[i]; 
+      i++;
+      cpp++;
+    }
+    // end current path where ':' used to be
+    cp[cpp] = '\0';
+    /* printf("searching path: %s\n", cp); */
+    if ((dir = opendir(cp)) == NULL) {
+        perror("opendir() error");
+    } else {
+      // DIR is a pointer to the directory stream
+      // readdir return pointer to dirent structure at next pos
+      while ((ent = readdir(dir)) != NULL) {
+         /* printf("    -> %s", ent->d_name);  */
+         if (access(ent->d_name, X_OK)) {
+            if (strcmp(ent->d_name, cmd) == 0) {
+              strcat(cp, "/");
+              strcat(cp, ent->d_name);
+              printf("%s is %s\n", cmd, cp);
+              found = 1;
+              break;
+            }
+         }
+         /* printf("\n"); */
+      }
+    }
+    if (found) break;
+    if (path_vals[i] == ':') {
+      i++;
+    }
+    printf("%s: not found\n", cmd);
+  }
+  closedir(dir);
 }
 void handle_type(char *v) {
   if (is_builtin(v) == 0) {
       printf("%s is a shell builtin\n", v);
   } else {
-    printf("%s: not found\n", v);
+    search_path(v);
   }
 }
 
