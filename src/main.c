@@ -55,7 +55,6 @@ int is_builtin(const char *cmd) {
 char *get_type(char *cmd) {
   return "not implemented, wanted to just using val from outer scope";
 }
-/* /opt/homebrew/opt/go/bin:/Users/griffinbaker/go/bin:/opt/homebrew/opt/go/bin:/Users/griffinbaker/go/bin:/Users/griffinbaker/.local/bin:/Users/griffinbaker/.pyenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/usr/local/go/bin:/Users/griffinbaker/.opencode/bin:/Users/griffinbaker/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/griffinbaker/.cargo/bin:/Applications/kitty.app/Contents/MacOS:/Users/griffinbaker/.local/share/nvim/mason/bin */
 void search_path(char *cmd) {
   char *path_vals = getenv("PATH");
   if (path_vals == NULL) return;
@@ -71,9 +70,7 @@ void search_path(char *cmd) {
       i++;
       cpp++;
     }
-    // end current path where ':' used to be
     cp[cpp] = '\0';
-    /* printf("searching path: %s\n", cp); */
     if ((dir = opendir(cp)) == NULL) {
         perror("opendir() error");
     } else {
